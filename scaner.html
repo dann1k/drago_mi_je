@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Scanner</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            background-color: var(--tg-theme-bg-color, #ffffff);
+            color: var(--tg-theme-text-color, #000000);
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        p { margin-top: 20px; font-size: 18px; text-align: center; }
+    </style>
+</head>
+<body>
+    <p id="msg">Запускаем камеру...</p>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand(); // Разворачиваем на весь экран
+
+        // Функция сканирования
+        function scan() {
+            // Используем нативный метод телеграма
+            tg.showScanQrPopup({
+                text: "Наведите камеру на QR код клиента"
+            }, function (text) {
+                // Если код найден
+                tg.closeScanQrPopup(); // Закрываем камеру
+                tg.sendData(text);     // Отправляем данные боту
+            });
+        }
+
+        // Запускаем сканер сразу при открытии страницы
+        // Небольшая задержка, чтобы интерфейс успел прогрузиться
+        setTimeout(scan, 500);
+    </script>
+</body>
+</html>
